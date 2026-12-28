@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --naha-navy-dark: #0F172A;
+    --naha-navy: #1E3A8A;
+    --naha-blue: #2563EB;
+    --naha-cyan: #06B6D4;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Plus Jakarta Sans', 'Be Vietnam Pro', sans-serif;
+  }
+}
+
+@keyframes nahaFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-naha-fade,
+.animate-de-fade,
+.animate-ie-fade {
+  animation: nahaFadeUp 0.25s ease-out both;
+}
+
+.naha-tech-bar {
+  background: linear-gradient(90deg, #0F172A 0%, #1E3A8A 35%, #2563EB 70%, #06B6D4 100%);
+}

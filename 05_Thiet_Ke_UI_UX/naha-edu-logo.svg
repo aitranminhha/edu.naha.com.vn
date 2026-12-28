@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <clipPath id="nahaLogoClip">
+      <rect width="64" height="64" rx="16" />
+    </clipPath>
+    <linearGradient id="nahaBg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A" />
+      <stop offset="55%" stop-color="#1E3A8A" />
+      <stop offset="100%" stop-color="#2563EB" />
+    </linearGradient>
+    <linearGradient id="nahaCyan" x1="12" y1="12" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#06B6D4" />
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#nahaLogoClip)">
+    <rect width="64" height="64" fill="url(#nahaBg)" />
+    <!-- Subtle tech grid & circuit accent -->
+    <path d="M0 46C18 40 46 40 64 46V64H0V46Z" fill="#06B6D4" fill-opacity="0.16" />
+    <circle cx="52" cy="14" r="3" fill="url(#nahaCyan)" />
+    <path d="M40 14H49" stroke="#06B6D4" stroke-width="2" stroke-linecap="round" stroke-opacity="0.7" />
+    <!-- Code chevron accents -->
+    <path d="M13 28L9 32L13 36" stroke="#06B6D4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M51 28L55 32L51 36" stroke="#06B6D4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+    <!-- Bold Geometric N Monogram -->
+    <path
+      d="M20 45V19H25.8L38.2 35.8V19H44V45H38.4L25.8 28V45H20Z"
+      fill="#FFFFFF"
+    />
+    <!-- Cyan bottom highlight bar -->
+    <rect x="20" y="49" width="24" height="3.2" rx="1.6" fill="url(#nahaCyan)" />
+  </g>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1.5" />
+</svg>

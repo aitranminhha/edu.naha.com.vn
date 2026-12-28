@@ -1,0 +1,276 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated LMS user profile with role-based access control and learning progress",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 200 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "role": { "type": "string", "pattern": "^(STUDENT|TEACHER|ADMIN)$" },
+        "streakDays": { "type": "number" },
+        "courseProgress": { "type": "number" },
+        "enrolledCourseTitle": { "type": "string", "maxLength": 160 },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["uid", "displayName", "email", "role", "createdAt", "updatedAt"]
+    },
+    "Course": {
+      "title": "Course",
+      "description": "Public IT, Hardware, Networking, and Programming course catalog and tuition details",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 160 },
+        "category": { "type": "string", "maxLength": 100 },
+        "price": { "type": "string", "maxLength": 60 },
+        "sessions": { "type": "string", "maxLength": 80 },
+        "level": { "type": "string", "maxLength": 80 },
+        "badge": { "type": "string", "maxLength": 60 },
+        "color": { "type": "string", "maxLength": 80 },
+        "summary": { "type": "string", "maxLength": 600 },
+        "features": { "type": "array" },
+        "syllabus": { "type": "array" },
+        "order": { "type": "number" },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["title", "category", "price", "sessions", "level", "badge", "color", "features", "order"]
+    },
+    "Article": {
+      "title": "Article",
+      "description": "Technology corner article and practical IT learning guide",
+      "type": "object",
+      "properties": {
+        "category": { "type": "string", "maxLength": 60 },
+        "readTime": { "type": "string", "maxLength": 40 },
+        "date": { "type": "string", "maxLength": 40 },
+        "title": { "type": "string", "maxLength": 220 },
+        "summary": { "type": "string", "maxLength": 600 },
+        "content": { "type": "string", "maxLength": 8000 },
+        "tagColor": { "type": "string", "maxLength": 80 },
+        "order": { "type": "number" }
+      },
+      "required": ["category", "readTime", "date", "title", "summary", "content", "tagColor"]
+    },
+    "ClassRoom": {
+      "title": "ClassRoom",
+      "description": "Active IT/Programming class managed by a NAHA EDU instructor",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 140 },
+        "courseTitle": { "type": "string", "maxLength": 160 },
+        "schedule": { "type": "string", "maxLength": 160 },
+        "location": { "type": "string", "maxLength": 200 },
+        "mode": { "type": "string", "maxLength": 60 },
+        "studentCount": { "type": "number" },
+        "teacherId": { "type": "string", "maxLength": 128 },
+        "teacherName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["name", "courseTitle", "schedule", "location", "mode", "studentCount", "teacherId", "teacherName"]
+    },
+    "Assignment": {
+      "title": "Assignment",
+      "description": "Lab, homework, or project task published by an instructor",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 200 },
+        "type": { "type": "string", "maxLength": 40 },
+        "duration": { "type": "string", "maxLength": 60 },
+        "deadline": { "type": "string", "maxLength": 40 },
+        "description": { "type": "string", "maxLength": 1500 },
+        "teacherId": { "type": "string", "maxLength": 128 },
+        "teacherName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["title", "type", "duration", "deadline", "teacherId", "teacherName", "createdAt"]
+    },
+    "Exam": {
+      "title": "Exam",
+      "description": "Timed online IT, Hardware, Networking, and Programming multiple-choice examination",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 200 },
+        "description": { "type": "string", "maxLength": 600 },
+        "durationSeconds": { "type": "number" },
+        "questions": { "type": "array" },
+        "teacherId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["title", "description", "durationSeconds", "questions", "createdAt"]
+    },
+    "ExamAttempt": {
+      "title": "ExamAttempt",
+      "description": "Student timed exam attempt and automated score",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "studentName": { "type": "string", "maxLength": 120 },
+        "examId": { "type": "string", "maxLength": 128 },
+        "examTitle": { "type": "string", "maxLength": 200 },
+        "answers": { "type": "object" },
+        "correctCount": { "type": "number" },
+        "totalQuestions": { "type": "number" },
+        "scoreTen": { "type": "number" },
+        "timeSpentSeconds": { "type": "number" },
+        "submittedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["ownerId", "studentName", "examId", "examTitle", "correctCount", "totalQuestions", "scoreTen", "submittedAt"]
+    },
+    "Submission": {
+      "title": "Submission",
+      "description": "Student lab report, project or audio pitch submission and teacher grade",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "studentName": { "type": "string", "maxLength": 120 },
+        "assignmentId": { "type": "string", "maxLength": 128 },
+        "assignmentTitle": { "type": "string", "maxLength": 200 },
+        "content": { "type": "string", "maxLength": 5000 },
+        "status": { "type": "string", "pattern": "^(pending|graded)$" },
+        "score": { "type": "string", "maxLength": 16 },
+        "feedback": { "type": "string", "maxLength": 2000 },
+        "gradedBy": { "type": "string", "maxLength": 120 },
+        "gradedById": { "type": "string", "maxLength": 128 },
+        "hasAudio": { "type": "boolean" },
+        "audioDurationSec": { "type": "number" },
+        "submittedAt": { "type": "string", "maxLength": 64 },
+        "gradedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["ownerId", "studentName", "assignmentId", "assignmentTitle", "content", "status", "submittedAt"]
+    },
+    "SubmissionAudio": {
+      "title": "SubmissionAudio",
+      "description": "Server-only lab/project audio pitch payload linked 1-to-1 with a submission",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "assignmentId": { "type": "string", "maxLength": 128 },
+        "mime": { "type": "string", "maxLength": 80 },
+        "data": { "type": "string", "maxLength": 900000 },
+        "durationSec": { "type": "number" },
+        "createdAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["ownerId", "assignmentId", "mime", "data", "durationSec", "createdAt"]
+    },
+    "PronunciationAttempt": {
+      "title": "PronunciationAttempt",
+      "description": "Server-scored pronunciation practice attempt",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "sentenceId": { "type": "string", "maxLength": 64 },
+        "sentence": { "type": "string", "maxLength": 500 },
+        "transcript": { "type": "string", "maxLength": 500 },
+        "accuracy": { "type": "number" },
+        "score": { "type": "number" },
+        "createdAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["ownerId", "sentenceId", "sentence", "transcript", "accuracy", "score", "createdAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Tuition transfer order with unique bank transfer reference code",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "studentName": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 200 },
+        "courseId": { "type": "string", "maxLength": 128 },
+        "courseTitle": { "type": "string", "maxLength": 160 },
+        "amount": { "type": "number" },
+        "code": { "type": "string", "maxLength": 16 },
+        "status": { "type": "string", "pattern": "^(pending|awaiting_confirmation|paid|cancelled)$" },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "notifiedAt": { "type": "string", "maxLength": 64 },
+        "paidAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["ownerId", "studentName", "courseId", "courseTitle", "amount", "code", "status", "createdAt"]
+    },
+    "PaymentSettings": {
+      "title": "PaymentSettings",
+      "description": "Bank transfer configuration managed by Admin",
+      "type": "object",
+      "properties": {
+        "bankBin": { "type": "string", "maxLength": 20 },
+        "bankName": { "type": "string", "maxLength": 120 },
+        "accountNo": { "type": "string", "maxLength": 40 },
+        "accountName": { "type": "string", "maxLength": 120 },
+        "note": { "type": "string", "maxLength": 300 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["bankBin", "bankName", "accountNo", "accountName"]
+    },
+    "Consultation": {
+      "title": "Consultation",
+      "description": "Public consultation inquiry submitted from the landing page",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "email": { "type": "string", "maxLength": 200 },
+        "course": { "type": "string", "maxLength": 160 },
+        "status": { "type": "string", "pattern": "^(Mới|Đã liên hệ|Đã đăng ký)$" },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["name", "phone", "course", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": "UserProfile",
+      "description": "LMS user profile and role assignment"
+    },
+    "/courses/{courseId}": {
+      "schema": "Course",
+      "description": "Public course catalog displayed on landing page and admin portal"
+    },
+    "/articles/{articleId}": {
+      "schema": "Article",
+      "description": "Public news and study corner articles"
+    },
+    "/classes/{classId}": {
+      "schema": "ClassRoom",
+      "description": "Active classes and upcoming learning schedules"
+    },
+    "/assignments/{assignmentId}": {
+      "schema": "Assignment",
+      "description": "Homework and tests assigned by teachers"
+    },
+    "/exams/{examId}": {
+      "schema": "Exam",
+      "description": "Timed online multiple-choice tests"
+    },
+    "/examAttempts/{attemptId}": {
+      "schema": "ExamAttempt",
+      "description": "Student exam attempts and automated scores"
+    },
+    "/submissions/{submissionId}": {
+      "schema": "Submission",
+      "description": "Student lab/project/audio pitch submissions and teacher grading records"
+    },
+    "/submissionAudio/{submissionId}": {
+      "schema": "SubmissionAudio",
+      "description": "Server-only lab/project audio pitch recordings"
+    },
+    "/pronunciationAttempts/{attemptId}": {
+      "schema": "PronunciationAttempt",
+      "description": "Server-scored pronunciation practice attempts"
+    },
+    "/orders/{orderId}": {
+      "schema": "Order",
+      "description": "Tuition payment orders"
+    },
+    "/settings/{settingId}": {
+      "schema": "PaymentSettings",
+      "description": "System-wide payment configuration"
+    },
+    "/consultations/{consultationId}": {
+      "schema": "Consultation",
+      "description": "Public consultation inquiries written by server API and managed by admins"
+    }
+  }
+}

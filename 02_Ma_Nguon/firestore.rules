@@ -1,0 +1,127 @@
+rules_version = '2';
+
+// Assumed Data Model (Firestore database: naha-edu-db — NAHA EDU / edu.naha.com.vn):
+// - users/{uid}: server-managed profile & RBAC role ('STUDENT'|'TEACHER'|'ADMIN'), streakDays (int), courseProgress (int), email (PII)
+// - courses/{courseId}: server-managed public IT/Hardware/Network/Programming course catalog (Admin API + /api/public/catalog)
+// - articles/{articleId}: server-managed technology & learning articles (/api/public/catalog)
+// - honorStudents/{honorId}: server-managed top students showcase (/api/public/catalog & Admin API)
+// - consultations/{consultationId}: server-only public inquiries (/api/consultations & Admin API)
+// - exams/{examId}: server-only timed IT/MOS/Network/Coding exams containing authoritative answer keys (/api/exams & /api/exams/:id/submit)
+// - examAttempts/{attemptId}: server-authoritative graded exam attempts (written by POST /api/exams/:id/submit; read by owner or teacher/admin)
+// - classes/{classId}: active IT classes (server-managed writes; authenticated read)
+// - assignments/{assignmentId}: teacher-published labs, homework & projects (server-managed writes; authenticated read)
+// - submissions/{submissionId}: student lab/project submissions (server-managed writes; owner or teacher/admin read)
+// - submissionAudio/{submissionId}, orders/{orderId}, settings/{settingId}, pronunciationAttempts/{attemptId}, lessonPlans/{planId}, lessonFiles/{planId}: server-only (client access false)
+//
+// Access Matrix:
+// - users/{uid}: get: owner or admin; list: admin; create/update/delete: server-only (false)
+// - courses/{courseId}, articles/{articleId}, honorStudents/{honorId}, consultations/{consultationId}, exams/{examId}: client read/write: false
+// - submissionAudio/{submissionId}, orders/{orderId}, settings/{settingId}, pronunciationAttempts/{attemptId}, lessonPlans/{planId}, lessonFiles/{planId}: client read/write: false
+// - examAttempts/{attemptId}: get/list: owner or teacher/admin; create/update/delete: server-only (false)
+// - classes/{classId}, assignments/{assignmentId}: get/list: authenticated; create/update/delete: server-only (false)
+// - submissions/{submissionId}: get/list: owner or teacher/admin; create/update/delete: server-only (false)
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isAuthenticated()
+        && request.auth.token.get('email', '') == 'aitranminhha@gmail.com'
+        && request.auth.token.get('email_verified', false) == true;
+    }
+
+    function isTeacherOrAdmin() {
+      return isAdmin()
+        || (isAuthenticated()
+          && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+          && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('role', '') in ['TEACHER', 'ADMIN']);
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId) || isAdmin();
+      allow list: if isAdmin();
+      allow create, update, delete: if false;
+    }
+
+    match /courses/{courseId} {
+      allow read, write: if false;
+    }
+
+    match /articles/{articleId} {
+      allow read, write: if false;
+    }
+
+    match /consultations/{consultationId} {
+      allow read, write: if false;
+    }
+
+    match /exams/{examId} {
+      allow read, write: if false;
+    }
+
+    match /submissionAudio/{submissionId} {
+      allow read, write: if false;
+    }
+
+    match /orders/{orderId} {
+      allow read, write: if false;
+    }
+
+    match /settings/{settingId} {
+      allow read, write: if false;
+    }
+
+    match /pronunciationAttempts/{attemptId} {
+      allow read, write: if false;
+    }
+
+    match /honorStudents/{honorId} {
+      allow read, write: if false;
+    }
+
+    match /lessonPlans/{planId} {
+      allow read, write: if false;
+    }
+
+    match /lessonFiles/{planId} {
+      allow read, write: if false;
+    }
+
+    match /examAttempts/{attemptId} {
+      allow get: if isAuthenticated()
+        && (isTeacherOrAdmin() || (resource != null && resource.data.get('ownerId', '') == request.auth.uid));
+      allow list: if isAuthenticated()
+        && (resource.data.ownerId == request.auth.uid || isTeacherOrAdmin());
+      allow create, update, delete: if false;
+    }
+
+    match /classes/{classId} {
+      allow get, list: if isAuthenticated();
+      allow create, update, delete: if false;
+    }
+
+    match /assignments/{assignmentId} {
+      allow get, list: if isAuthenticated();
+      allow create, update, delete: if false;
+    }
+
+    match /submissions/{submissionId} {
+      allow get: if isAuthenticated()
+        && (isTeacherOrAdmin() || (resource != null && resource.data.get('ownerId', '') == request.auth.uid));
+      allow list: if isAuthenticated()
+        && (resource.data.ownerId == request.auth.uid || isTeacherOrAdmin());
+      allow create, update, delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
